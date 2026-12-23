@@ -1241,6 +1241,18 @@
       {
         name: 'Dev Portfolio',
         url: 'https://imbhuvanesh.github.io/dev/'
+      },
+      {
+        name: 'Joshva D',
+        url: 'https://imbhuvanesh.github.io/josh/'
+      },
+      {
+        name: 'Navin M',
+        url: 'https://imbhuvanesh.github.io/Nav/'
+      },
+      {
+        name: 'Nandha Kishore',
+        url: 'https://imbhuvanesh.github.io/nk/'
       }
     ],
     landing: [

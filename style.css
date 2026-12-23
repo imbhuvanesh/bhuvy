@@ -716,12 +716,12 @@ body.card-pull-dismissed .card-pull,
   }
 }
 
-/* the Contact card rides over a pinned Process section */
-/* pinned only where all four polaroids hang in a single row (≥1100px)
-   on a viewport tall enough to show the whole line of them;
-   below that Process stacks into taller grids and must scroll normally */
+/* the Contact card rides over a pinned Testimonials section */
+/* pinned only where all three cards sit in a single row (≥1100px)
+   on a viewport tall enough to show the whole section;
+   below that Testimonials stacks into taller grids and must scroll normally */
 @media (min-width: 1100px) and (min-height: 700px) {
-  .stack--contact > #process {
+  .stack--contact > #testimonials {
     position: sticky;
     top: 0;
   }
@@ -1273,61 +1273,36 @@ body.card-pull-dismissed .card-pull,
 
 .skill-icon:hover { transform: translateY(-4px); }
 
-/* --- Work process: polaroids pegged to a hanging line --- */
-.process { position: relative; }
-
-.process__grid {
-  --proc-gap: clamp(1.6rem, 3vw, 2.4rem);
+/* --- Testimonials --- */
+.testimonials__grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--proc-gap);
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 2.2vw, 1.6rem);
 }
 
-.stage {
-  list-style: none;
+.tcard {
   position: relative;
-  padding-top: 10px;
-}
-
-/* the wooden clothes-peg, pinching the card's top edge */
-.stage::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: -10px;
-  width: 20px;
-  height: 36px;
-  margin-left: -10px;
-  z-index: 2;
-  border: 1px solid rgba(58, 38, 16, 0.55);
-  border-radius: 3px;
-  background-image:
-    linear-gradient(to bottom, transparent 0 40%, rgba(45, 30, 14, 0.42) 40% 44%, transparent 44% 56%, rgba(45, 30, 14, 0.42) 56% 60%, transparent 60%),
-    linear-gradient(90deg, #a97c4b, #dcb47e 42%, #e6c28d 58%, #9d7040);
-  box-shadow: 0 3px 7px rgba(0, 0, 0, 0.55);
-  pointer-events: none;
-}
-
-.stage__card {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
-  height: 100%;
-  /* thick blank bottom margin — the polaroid's signature */
-  padding: 12px 12px 38px;
-  background: #f2efe7;
-  border-radius: 3px;
-  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.55), 0 3px 8px rgba(0, 0, 0, 0.45);
-  transform: rotate(var(--hang, 0deg));
-  transform-origin: top center;
+  justify-content: space-between;
+  gap: clamp(1.15rem, 2.2vw, 1.5rem);
+  padding: clamp(1.35rem, 2.6vw, 1.85rem);
+  border-radius: 1.15rem;
+  background: rgba(16, 16, 18, 0.68);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(18px) saturate(125%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  box-shadow: 0 28px 70px -28px rgba(0, 0, 0, 0.72),
+              inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.45s var(--ease-out), border-color 0.35s var(--ease-out), box-shadow 0.45s var(--ease-out);
 }
 
-/* each polaroid hangs a little askew, like it was pegged by hand */
-.stage:nth-child(1) .stage__card { --hang: -2.4deg; }
-.stage:nth-child(2) .stage__card { --hang: 1.5deg; }
-.stage:nth-child(3) .stage__card { --hang: -1.2deg; }
-.stage:nth-child(4) .stage__card { --hang: 2.4deg; }
+.tcard:hover {
+  transform: translateY(-5px);
+  border-color: rgba(242, 240, 234, 0.26);
+  box-shadow: 0 34px 80px -26px rgba(0, 0, 0, 0.8),
+              inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
 
 /* ==================== WORK SHOWCASE CAROUSEL ==================== */
 .workshowcase {
@@ -1655,67 +1630,96 @@ a.workshowcase__project-name:focus-visible {
   }
 }
 
-/* the polaroid swings only when the cursor meets it —
-   a pendulum flick that starts and settles back at rest */
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes polaroid-sway {
-    0%   { transform: rotate(var(--hang, 0deg)); }
-    25%  { transform: rotate(calc(var(--hang, 0deg) + 3.4deg)); }
-    75%  { transform: rotate(calc(var(--hang, 0deg) - 3.4deg)); }
-    100% { transform: rotate(var(--hang, 0deg)); }
-  }
-
-  .stage:hover .stage__card {
-    animation: polaroid-sway 1.7s ease-in-out infinite;
-  }
+.tcard__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
-/* the photo area — the stage copy lives inside it */
-.stage__photo {
+.tcard__mark {
+  font-family: 'Advercase', 'Noto Sans Tamil', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 2.4rem;
+  line-height: 0.75;
+  color: var(--green);
+  transform: translateY(0.18em);
+  user-select: none;
+}
+
+.tcard__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid rgba(61, 220, 132, 0.32);
+  background: rgba(61, 220, 132, 0.1);
+  color: var(--green);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tcard__quote {
+  margin: 0;
   flex: 1;
+  color: rgba(242, 240, 234, 0.9);
+  font-size: 0.96rem;
+  line-height: 1.78;
+}
+
+.tcard__foot {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.tcard__avatar {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(61, 220, 132, 0.1);
+  border: 1px solid rgba(61, 220, 132, 0.32);
+  color: var(--fg);
+  font-family: 'Advercase', 'Noto Sans Tamil', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.tcard__author {
   display: flex;
   flex-direction: column;
-  min-height: min(210px, 45vw);
-  padding: clamp(1rem, 2vw, 1.4rem) clamp(0.9rem, 1.8vw, 1.2rem);
-  background: #141417;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), inset 0 14px 30px rgba(0, 0, 0, 0.5);
+  min-width: 0;
 }
 
-.stage__title {
+.tcard__name {
   font-family: 'Advercase', 'Noto Sans Tamil', 'Helvetica Neue', Arial, sans-serif;
-  font-size: 1.25rem;
+  font-size: 1.02rem;
   font-weight: 700;
-  margin: 0.35rem 0 0.1rem;
+  color: var(--fg);
+  line-height: 1.25;
 }
 
-.stage__sub {
-  font-size: 0.76rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(242, 240, 234, 0.72);
-  margin-bottom: 0.6rem;
-}
-
-.stage__text {
+.tcard__role {
   color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.75;
+  font-size: 0.78rem;
+  line-height: 1.4;
 }
 
-@media (min-width: 701px) {
-  .process__grid { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 1024px) {
+  .testimonials__grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media (min-width: 1100px) {
-  .process__grid { grid-template-columns: repeat(4, 1fr); }
-}
-
-/* on a single column the pegged polaroids hang perfectly straight */
 @media (max-width: 700px) {
-  .stage:nth-child(1) .stage__card,
-  .stage:nth-child(2) .stage__card,
-  .stage:nth-child(3) .stage__card,
-  .stage:nth-child(4) .stage__card { --hang: 0deg; }
+  .testimonials__grid { grid-template-columns: 1fr; }
 }
 
 /* --- Contact --- */
@@ -2607,6 +2611,7 @@ html.is-low-end .flower-node img {
 html.is-low-end .workshowcase__tabs,
 html.is-low-end .workshowcase__frame-wrapper,
 html.is-low-end .workshowcase__nav,
+html.is-low-end .tcard,
 html.is-low-end .upbtn,
 html.is-low-end .pcnotice,
 html.is-low-end .card-pull {
@@ -2615,7 +2620,8 @@ html.is-low-end .card-pull {
 }
 
 html.is-low-end .workshowcase__tabs,
-html.is-low-end .workshowcase__nav {
+html.is-low-end .workshowcase__nav,
+html.is-low-end .tcard {
   background: rgba(14, 14, 16, 0.92);
 }
 
